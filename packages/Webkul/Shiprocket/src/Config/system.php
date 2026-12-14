@@ -1,0 +1,111 @@
+<?php
+
+return [
+    [
+        'key'    => 'sales.carriers.shiprocket',
+        'name'   => 'shiprocket::app.admin.system.title',
+        'info'   => 'shiprocket::app.admin.system.info',
+        'sort'   => 3,
+        'fields' => [
+            [
+                'name'          => 'active',
+                'title'         => 'shiprocket::app.admin.system.status',
+                'type'          => 'boolean',
+                'channel_based' => true,
+                'locale_based'  => false,
+            ],
+            [
+                'name'          => 'title',
+                'title'         => 'shiprocket::app.admin.system.title-field',
+                'type'          => 'text',
+                'validation'    => 'required_if:active,1',
+                'channel_based' => true,
+                'locale_based'  => true,
+            ],
+            [
+                'name'          => 'description',
+                'title'         => 'shiprocket::app.admin.system.description',
+                'type'          => 'textarea',
+                'channel_based' => true,
+                'locale_based'  => true,
+            ],
+            [
+                'name'          => 'email',
+                'title'         => 'shiprocket::app.admin.system.email',
+                'type'          => 'text',
+                'validation'    => 'required_if:active,1',
+                'channel_based' => true,
+                'locale_based'  => false,
+            ],
+            [
+                'name'          => 'password',
+                'title'         => 'shiprocket::app.admin.system.password',
+                'type'          => 'password',
+                'validation'    => 'required_if:active,1',
+                'channel_based' => true,
+                'locale_based'  => false,
+            ],
+            [
+                'name'          => 'pickup_location',
+                'title'         => 'shiprocket::app.admin.system.pickup-location',
+                'type'          => 'text',
+                'info'          => 'shiprocket::app.admin.system.pickup-location-info',
+                'channel_based' => true,
+                'locale_based'  => false,
+            ],
+            [
+                'name'          => 'live_rates',
+                'title'         => 'shiprocket::app.admin.system.live-rates',
+                'type'          => 'boolean',
+                'info'          => 'shiprocket::app.admin.system.live-rates-info',
+                'channel_based' => true,
+                'locale_based'  => false,
+            ],
+            [
+                'name'          => 'order_sync_mode',
+                'title'         => 'shiprocket::app.admin.system.order-sync-mode',
+                'type'          => 'select',
+                'options'       => [
+                    [
+                        'title' => 'shiprocket::app.admin.system.sync-auto',
+                        'value' => 'auto',
+                    ],
+                    [
+                        'title' => 'shiprocket::app.admin.system.sync-manual',
+                        'value' => 'manual',
+                    ],
+                ],
+                'channel_based' => true,
+                'locale_based'  => false,
+            ],
+            [
+                'name'          => 'default_weight',
+                'title'         => 'shiprocket::app.admin.system.default-weight',
+                'type'          => 'text',
+                'channel_based' => true,
+                'locale_based'  => false,
+            ],
+            [
+                'name'          => 'default_length',
+                'title'         => 'shiprocket::app.admin.system.default-length',
+                'type'          => 'text',
+                'channel_based' => true,
+                'locale_based'  => false,
+            ],
+            [
+                'name'          => 'default_breadth',
+                'title'         => 'shiprocket::app.admin.system.default-breadth',
+                'type'          => 'text',
+                'channel_based' => true,
+                'locale_based'  => false,
+            ],
+            [
+                'name'          => 'default_height',
+                'title'         => 'shiprocket::app.admin.system.default-height',
+                'type'          => 'text',
+                'channel_based' => true,
+                'locale_based'  => false,
+            ],
+        ],
+    ],
+];

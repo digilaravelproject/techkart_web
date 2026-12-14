@@ -36,6 +36,7 @@ use Webkul\RMA\Providers\RMAServiceProvider;
 use Webkul\Rule\Providers\RuleServiceProvider;
 use Webkul\Sales\Providers\SalesServiceProvider;
 use Webkul\Shipping\Providers\ShippingServiceProvider;
+use Webkul\Shiprocket\Providers\ShiprocketServiceProvider;
 use Webkul\Shop\Providers\ShopServiceProvider;
 use Webkul\Sitemap\Providers\SitemapServiceProvider;
 use Webkul\SocialLogin\Providers\SocialLoginServiceProvider;
@@ -89,6 +90,7 @@ return [
     RuleServiceProvider::class,
     SalesServiceProvider::class,
     ShippingServiceProvider::class,
+    ShiprocketServiceProvider::class,
     ShopServiceProvider::class,
     SitemapServiceProvider::class,
     SocialLoginServiceProvider::class,

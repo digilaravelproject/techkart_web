@@ -45,6 +45,7 @@ return [
         Webkul\Rule\Providers\ModuleServiceProvider::class,
         Webkul\Sales\Providers\ModuleServiceProvider::class,
         Webkul\Shipping\Providers\ModuleServiceProvider::class,
+        Webkul\Shiprocket\Providers\ModuleServiceProvider::class,
         Webkul\Shop\Providers\ModuleServiceProvider::class,
         Webkul\Sitemap\Providers\ModuleServiceProvider::class,
         Webkul\SocialLogin\Providers\ModuleServiceProvider::class,

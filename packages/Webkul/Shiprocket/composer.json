@@ -1,0 +1,24 @@
+{
+    "name": "bagisto/laravel-shiprocket",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Webkul",
+            "email": "support@webkul.com"
+        }
+    ],
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "Webkul\\Shiprocket\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkul\\Shiprocket\\Providers\\ShiprocketServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev"
+}
