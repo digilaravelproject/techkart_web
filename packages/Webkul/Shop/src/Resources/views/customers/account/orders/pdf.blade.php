@@ -113,7 +113,7 @@
 
             body {
                 font-size: 10px;
-                color: #091341;
+                color: #2d2418;
                 font-family: "{{ $fontFamily['regular'] }}";
             }
 
@@ -126,11 +126,11 @@
             }
 
             .page-header {
-                border-bottom: 1px solid #E9EFFC;
+                border-bottom: 1px solid #faf6f0;
                 text-align: center;
                 font-size: 24px;
                 text-transform: uppercase;
-                color: #000DBB;
+                color: #b58d53;
                 padding: 24px 0;
                 margin: 0;
             }
@@ -170,8 +170,8 @@
             }
 
             table thead th {
-                background-color: #E9EFFC;
-                color: #000DBB;
+                background-color: #faf6f0;
+                color: #b58d53;
                 padding: 6px 18px;
                 text-align: left;
             }
@@ -182,7 +182,7 @@
 
             table tbody td {
                 padding: 9px 18px;
-                border-bottom: 1px solid #E9EFFC;
+                border-bottom: 1px solid #faf6f0;
                 text-align: left;
                 vertical-align: top;
             }
@@ -201,7 +201,7 @@
                 width: 250px;
                 padding-top: 5px;
                 padding-bottom: 5px;
-                background-color: #E9EFFC;
+                background-color: #faf6f0;
                 white-space: nowrap;
             }
 
