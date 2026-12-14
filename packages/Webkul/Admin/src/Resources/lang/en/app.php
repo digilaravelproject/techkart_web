@@ -1396,7 +1396,7 @@ return [
                             'sku' => 'SKU',
                             'status' => 'Status',
                             'title' => 'Product',
-                            'weight' => 'Weight',
+                            'weight' => 'Weight (kg)',
                         ],
 
                         'mass-edit' => [
@@ -1421,7 +1421,7 @@ return [
                             'status' => 'Status',
                             'variant-name' => 'Variant Name',
                             'variant-sku' => 'Variant SKU',
-                            'weight' => 'Weight',
+                            'weight' => 'Weight (kg)',
                         ],
                     ],
 

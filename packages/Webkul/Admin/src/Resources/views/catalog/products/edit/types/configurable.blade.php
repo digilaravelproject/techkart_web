@@ -971,6 +971,22 @@
 
                                             <x-admin::form.control-group class="flex-1">
                                                 <x-admin::form.control-group.label>
+                                                    Special Price
+                                                </x-admin::form.control-group.label>
+
+                                                <x-admin::form.control-group.control
+                                                    type="text"
+                                                    name="special_price"
+                                                    ::rules="{decimal: true, min_value: 0}"
+                                                    ::value="variant.special_price"
+                                                    label="Special Price"
+                                                />
+
+                                                <x-admin::form.control-group.error control-name="special_price" />
+                                            </x-admin::form.control-group>
+
+                                            <x-admin::form.control-group class="flex-1">
+                                                <x-admin::form.control-group.label>
                                                     @lang('admin::app.catalog.products.edit.types.configurable.edit.status')
                                                 </x-admin::form.control-group.label>
                     
