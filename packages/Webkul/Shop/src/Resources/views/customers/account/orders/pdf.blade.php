@@ -147,7 +147,9 @@
             }
 
             .logo-container img {
-                max-width: 100%;
+                max-width: 180px;
+                max-height: 55px;
+                width: auto;
                 height: auto;
             }
 
