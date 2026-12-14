@@ -229,6 +229,8 @@
         <div class="logo-container {{ core()->getCurrentLocale()->direction }}">
             @if (core()->getConfigData('sales.invoice_settings.pdf_print_outs.logo'))
                 <img src="data:image/png;base64,{{ base64_encode(file_get_contents(Storage::url(core()->getConfigData('sales.invoice_settings.pdf_print_outs.logo')))) }}"/>
+            @elseif (core()->getCurrentChannel()?->logo && file_exists(storage_path('app/public/' . core()->getCurrentChannel()->logo)))
+                <img src="data:image/png;base64,{{ base64_encode(file_get_contents(storage_path('app/public/' . core()->getCurrentChannel()->logo))) }}"/>
             @elseif (core()->getCurrentChannel()?->logo_url)
                 <img src="{{ core()->getCurrentChannel()->logo_url }}" alt="{{ core()->getCurrentChannel()->name }}"/>
             @else
