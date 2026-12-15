@@ -56,7 +56,7 @@ class ShiprocketController extends Controller
     public function assignAwb(int $orderId): RedirectResponse
     {
         try {
-            $shiprocketOrder = $this->shiprocketOrderRepository->findOneByFieldOrFail('order_id', $orderId);
+            $shiprocketOrder = $this->shiprocketOrderRepository->findOneWhere(['order_id' => $orderId]);
             $this->orderService->assignAwb($shiprocketOrder);
 
             session()->flash('success', trans('shiprocket::app.admin.orders.awb-assigned'));
@@ -73,7 +73,7 @@ class ShiprocketController extends Controller
     public function generateLabel(int $orderId): RedirectResponse
     {
         try {
-            $shiprocketOrder = $this->shiprocketOrderRepository->findOneByFieldOrFail('order_id', $orderId);
+            $shiprocketOrder = $this->shiprocketOrderRepository->findOneWhere(['order_id' => $orderId]);
             $this->orderService->generateLabel($shiprocketOrder);
 
             session()->flash('success', trans('shiprocket::app.admin.orders.label-generated'));
@@ -90,7 +90,7 @@ class ShiprocketController extends Controller
     public function requestPickup(int $orderId): RedirectResponse
     {
         try {
-            $shiprocketOrder = $this->shiprocketOrderRepository->findOneByFieldOrFail('order_id', $orderId);
+            $shiprocketOrder = $this->shiprocketOrderRepository->findOneWhere(['order_id' => $orderId]);
             $this->orderService->requestPickup($shiprocketOrder);
 
             session()->flash('success', trans('shiprocket::app.admin.orders.pickup-requested'));
@@ -107,7 +107,7 @@ class ShiprocketController extends Controller
     public function cancelShipment(int $orderId): RedirectResponse
     {
         try {
-            $shiprocketOrder = $this->shiprocketOrderRepository->findOneByFieldOrFail('order_id', $orderId);
+            $shiprocketOrder = $this->shiprocketOrderRepository->findOneWhere(['order_id' => $orderId]);
             $this->orderService->cancelShipment($shiprocketOrder);
 
             session()->flash('success', trans('shiprocket::app.admin.orders.shipment-cancelled'));
@@ -124,7 +124,7 @@ class ShiprocketController extends Controller
     public function refreshTracking(int $orderId): RedirectResponse
     {
         try {
-            $shiprocketOrder = $this->shiprocketOrderRepository->findOneByFieldOrFail('order_id', $orderId);
+            $shiprocketOrder = $this->shiprocketOrderRepository->findOneWhere(['order_id' => $orderId]);
             $this->orderService->refreshTracking($shiprocketOrder);
 
             session()->flash('success', trans('shiprocket::app.admin.orders.tracking-updated'));
