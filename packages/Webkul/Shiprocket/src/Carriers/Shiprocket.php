@@ -24,8 +24,21 @@ class Shiprocket extends AbstractShipping
      */
     public function calculate()
     {
-        if (! $this->isAvailable() || ! $this->getConfigData('live_rates')) {
+        if (! $this->isAvailable()) {
             return false;
+        }
+
+        if (! $this->getConfigData('live_rates')) {
+            $cartShippingRate = new CartShippingRate;
+            $cartShippingRate->carrier = $this->getCode();
+            $cartShippingRate->carrier_title = $this->getConfigData('title');
+            $cartShippingRate->method = $this->getMethod();
+            $cartShippingRate->method_title = $this->getConfigData('title');
+            $cartShippingRate->method_description = $this->getConfigData('description');
+            $cartShippingRate->price = 0;
+            $cartShippingRate->base_price = 0;
+
+            return $cartShippingRate;
         }
 
         $cart = Cart::getCart();
