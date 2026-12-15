@@ -61,6 +61,7 @@
             @if (
                 $order->canShip()
                 && bouncer()->hasPermission('sales.shipments.create')
+                && ! core()->getConfigData('sales.carriers.shiprocket.active')
             )
                 @include('admin::sales.shipments.create')
             @endif

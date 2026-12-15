@@ -2,7 +2,9 @@
 
 namespace Webkul\Shiprocket\Services;
 
+use RuntimeException;
 use Webkul\Sales\Contracts\Order;
+use Webkul\Sales\Repositories\ShipmentRepository;
 use Webkul\Shiprocket\Contracts\ShiprocketOrder;
 use Webkul\Shiprocket\Repositories\ShiprocketOrderRepository;
 
@@ -13,7 +15,8 @@ class ShiprocketOrderService
      */
     public function __construct(
         protected ShiprocketClient $client,
-        protected ShiprocketOrderRepository $shiprocketOrderRepository
+        protected ShiprocketOrderRepository $shiprocketOrderRepository,
+        protected ShipmentRepository $shipmentRepository
     ) {}
 
     /**
@@ -28,6 +31,10 @@ class ShiprocketOrderService
         }
 
         $response = $this->client->createOrder($this->buildOrderPayload($order));
+
+        if (empty($response['order_id'])) {
+            throw new RuntimeException($response['message'] ?? 'Shiprocket did not return an order_id.');
+        }
 
         return $this->shiprocketOrderRepository->updateOrCreate(
             ['order_id' => $order->id],
@@ -53,7 +60,45 @@ class ShiprocketOrderService
             'status'       => 'AWB_ASSIGNED',
         ]);
 
+        $this->createBagistoShipment($shiprocketOrder->fresh());
+
         return $shiprocketOrder->fresh();
+    }
+
+    /**
+     * Create a Bagisto shipment record when AWB is assigned.
+     */
+    protected function createBagistoShipment(ShiprocketOrder $shiprocketOrder): void
+    {
+        $order = $shiprocketOrder->order;
+
+        if (! $order || ! $order->canShip() || ! $shiprocketOrder->awb_code) {
+            return;
+        }
+
+        $items = [];
+
+        foreach ($order->items as $item) {
+            if ($item->qty_to_ship > 0) {
+                $items[$item->id] = [
+                    1 => $item->qty_to_ship,
+                ];
+            }
+        }
+
+        if (empty($items)) {
+            return;
+        }
+
+        $this->shipmentRepository->create([
+            'order_id' => $order->id,
+            'shipment' => [
+                'carrier_title' => 'Shiprocket'.($shiprocketOrder->courier_name ? ' - '.$shiprocketOrder->courier_name : ''),
+                'track_number'  => $shiprocketOrder->awb_code,
+                'source'        => 1,
+                'items'         => $items,
+            ],
+        ]);
     }
 
     /**

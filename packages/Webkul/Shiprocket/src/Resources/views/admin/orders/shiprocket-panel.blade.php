@@ -13,7 +13,7 @@
             @lang('shiprocket::app.admin.orders.title')
         </p>
 
-        @if (! $shiprocketOrder)
+        @if (! $shiprocketOrder || ! $shiprocketOrder->shiprocket_order_id)
             <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">
                 @lang('shiprocket::app.admin.orders.not-synced')
             </p>
