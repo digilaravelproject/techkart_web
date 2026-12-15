@@ -46,7 +46,11 @@ class SyncOrderToShiprocketJob implements ShouldQueue
             return;
         }
 
-        $orderService->createOrder($order);
+        try {
+            $orderService->createOrder($order);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Shiprocket sync failed for order ID '.$this->orderId.': '.$e->getMessage());
+        }
     }
 
     /**
