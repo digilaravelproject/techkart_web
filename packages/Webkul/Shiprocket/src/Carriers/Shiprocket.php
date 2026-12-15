@@ -29,28 +29,19 @@ class Shiprocket extends AbstractShipping
         }
 
         if (! $this->getConfigData('live_rates')) {
-            $cartShippingRate = new CartShippingRate;
-            $cartShippingRate->carrier = $this->getCode();
-            $cartShippingRate->carrier_title = $this->getConfigData('title');
-            $cartShippingRate->method = $this->getMethod();
-            $cartShippingRate->method_title = $this->getConfigData('title');
-            $cartShippingRate->method_description = $this->getConfigData('description');
-            $cartShippingRate->price = 0;
-            $cartShippingRate->base_price = 0;
-
-            return $cartShippingRate;
+            return $this->getDefaultRate();
         }
 
         $cart = Cart::getCart();
         $shippingAddress = $cart?->shipping_address;
 
         if (! $shippingAddress?->postcode) {
-            return false;
+            return $this->getDefaultRate();
         }
 
         try {
             $weight = $this->getTotalWeight($cart);
-            $pickupPostcode = core()->getConfigData('sales.shipping.origin.zipcode') ?: '110001';
+            $pickupPostcode = core()->getConfigData('sales.shipping.origin.zipcode') ?: '400104';
 
             $response = app(ShiprocketClient::class)->checkServiceability([
                 'pickup_postcode'   => $pickupPostcode,
@@ -62,7 +53,7 @@ class Shiprocket extends AbstractShipping
             $couriers = $response['data']['available_courier_companies'] ?? [];
 
             if (empty($couriers)) {
-                return false;
+                return $this->getDefaultRate();
             }
 
             usort($couriers, fn ($a, $b) => ($a['rate'] ?? 0) <=> ($b['rate'] ?? 0));
@@ -80,8 +71,25 @@ class Shiprocket extends AbstractShipping
 
             return $cartShippingRate;
         } catch (Throwable) {
-            return false;
+            return $this->getDefaultRate();
         }
+    }
+
+    /**
+     * Get default fallback shipping rate when live rates are off or unavailable.
+     */
+    protected function getDefaultRate(): CartShippingRate
+    {
+        $cartShippingRate = new CartShippingRate;
+        $cartShippingRate->carrier = $this->getCode();
+        $cartShippingRate->carrier_title = $this->getConfigData('title');
+        $cartShippingRate->method = $this->getMethod();
+        $cartShippingRate->method_title = $this->getConfigData('title');
+        $cartShippingRate->method_description = $this->getConfigData('description');
+        $cartShippingRate->price = 0;
+        $cartShippingRate->base_price = 0;
+
+        return $cartShippingRate;
     }
 
     /**
