@@ -64,6 +64,25 @@
                 && ! core()->getConfigData('sales.carriers.shiprocket.active')
             )
                 @include('admin::sales.shipments.create')
+            @elseif (
+                core()->getConfigData('sales.carriers.shiprocket.active')
+                && $order->canShip()
+                && ! app(\Webkul\Shiprocket\Repositories\ShiprocketOrderRepository::class)->findOneWhere(['order_id' => $order->id])?->shiprocket_order_id
+            )
+                <form method="POST" action="{{ route('admin.shiprocket.orders.create', $order->id) }}" class="inline-flex">
+                    @csrf
+                    <button
+                        type="submit"
+                        class="inline-flex items-center gap-x-1.5 px-1.5 py-1 text-sm font-semibold text-gray-600 transition-all hover:bg-gray-200 dark:text-gray-300 dark:hover:bg-gray-800 rounded-md"
+                    >
+                        <img
+                            src="https://sr-website-01.shiprocket.in/sr-website/shiprocket_logo-1-TWLqUy.svg"
+                            alt="Shiprocket"
+                            class="h-4 w-auto"
+                        />
+                        <span>@lang('shiprocket::app.admin.orders.create-order')</span>
+                    </button>
+                </form>
             @endif
 
             @if (
