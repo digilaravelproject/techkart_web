@@ -6,7 +6,10 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Webkul\Checkout\Facades\Cart;
+use Webkul\Sales\Models\OrderPayment;
 use Webkul\Razorpay\Payment\RazorpayPayment;
 use Webkul\Sales\Models\Invoice;
 use Webkul\Sales\Models\Order;
@@ -144,7 +147,18 @@ class RazorpayController extends Controller
      */
     protected function handlePaymentSuccess(Request $request, $cart): RedirectResponse
     {
+        $paymentId = (string) $request->input('razorpay_payment_id');
+        $lock = Cache::lock('razorpay_payment_'.$paymentId, 30);
+
         try {
+            if (! $lock->get()) {
+                return redirect()->route('shop.checkout.onepage.success');
+            }
+
+            if ($paymentId && OrderPayment::where('additional->razorpay_payment_id', $paymentId)->exists()) {
+                return redirect()->route('shop.checkout.onepage.success');
+            }
+
             $orderData = (new OrderResource($cart))->jsonSerialize();
 
             $order = $this->orderRepository->create($orderData);
